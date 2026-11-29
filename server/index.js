@@ -1,17 +1,20 @@
 import express from "express"
-
+import cors from "cors"
 const app = express()
 
 const PORT = 3000
 
 app.use(express.json());
+app.use(cors({
+    origin:"http://localhost:5173" // giving access to my react project
+}))
 
 app.listen(PORT,()=>{
     console.log(`Server is live on port: ${PORT}`)
 })
 
 const todos = [
-  {id: 100, task: "todo1", completed: false},
+  {id: 100, task: "todo1", completed: true},
   {id: 101, task: "todo2", completed: false},
   {id: 102, task: "todo3", completed: false},
   {id: 103, task: "todo4", completed: false},
@@ -45,17 +48,18 @@ app.post('/todo',(req,res)=>{
     }
 
 
-    todos.push({
+    const newTodo = {
         id: todos.length > 0 
         ? Math.max(...todos.map(item=>item.id)) + 1 
         : 100,
         task:task.trim(),
         completed
-    })
+    }
+    todos.push(newTodo)
 
     console.log("After",todos);
     res.status(201).json({
-        data:todos,
+        data:newTodo,
         message:"New Todo added successfully",
     });
 })
