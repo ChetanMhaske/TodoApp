@@ -10,6 +10,9 @@ npm -v
 React --> npm create vite@latest
 </pre>
 <pre>
+axios --> npm install axios
+</pre>
+<pre>
 Run --> npm run dev
 </pre>
 
