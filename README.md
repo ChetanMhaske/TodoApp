@@ -1,3 +1,6 @@
+<h1>React | Express | Git</h1>
+<h3>GET | POST | PATCH | PUT | DELETE</h3>
+
 # Setup
 
 ## NPM and Node Installation
@@ -18,7 +21,7 @@ Run --> npm run dev
 
 ## server/Backend
 <pre>
-npm start --> npm init -y
+npm init -y
 </pre>
 <pre>
 npm install express nodemon cors
