@@ -21,7 +21,7 @@ Run --> npm run dev
 npm start --> npm init -y
 </pre>
 <pre>
-npm install express nodemon
+npm install express nodemon cors
 </pre>
 <pre>
 npx nodemon index.js || node index.js
